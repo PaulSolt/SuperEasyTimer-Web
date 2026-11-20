@@ -134,7 +134,11 @@ const appSchema = {
         <div><strong>Mac</strong><StoreBadge height={44} location="hero" /></div>
         <div><strong>iPhone and iPad</strong><StoreBadge height={44} platform="ios" location="hero_iphone" /></div>
       </div>
-      <p class="availability">Also available on iPhone Duo.</p>
+      <p class="availability">
+        Now available on <a href={appStoreCampaignUrl(Astro.url.pathname, 'ios')}
+          data-ga="download_intent" data-ga-platform="ios_app_store" data-ga-location="hero_iphone_duo"
+          rel="noopener" target="_blank">iPhone Duo</a>.
+      </p>
 
       <a
         class="hero-proof"
