@@ -1,0 +1,45 @@
+---
+import DeviceLanding from '../components/DeviceLanding.astro';
+---
+
+<DeviceLanding
+  device="iPhone"
+  title="Floating countdown timer for iPhone"
+  description="Keep your iPhone countdown visible with Picture in Picture. Set a timer by typing or dragging, check it on the Lock Screen, or make it full screen."
+  headline="Keep your iPhone timer in view."
+  introduction="Start a countdown, then open your recipe, notes, or workout. A small timer floats above the other app and shows when you will finish."
+  requirement="iOS 26 or later"
+  image={{
+    src: '/media/devices/iphone-floating-timer.webp',
+    alt: 'Super Easy Timer floating in blue above an open note on iPhone, showing 25 minutes remaining.',
+    width: 850,
+    height: 990,
+  }}
+  features={[
+    {
+      title: 'Start it with one drag',
+      body: 'Press and drag up from the + button to choose a quick time. For a specific duration, type “90s” or “25 min” and tap the blue arrow.',
+    },
+    {
+      title: 'Check time on the Lock Screen',
+      body: 'See how much time is left and pause from the Lock Screen. On iPhone models with Dynamic Island, you can check the countdown there too.',
+    },
+    {
+      title: 'Read it from across the room',
+      body: 'Open Full Screen and set your iPhone where you can see it while you cook, stretch, or rehearse.',
+    },
+  ]}
+  howTo={{
+    title: 'Float a timer on iPhone',
+    steps: [
+      'Start a countdown in Super Easy Timer.',
+      'Tap the Picture in Picture button on the timer card.',
+      'Switch apps. Glance at the floating window to check the time or tap it to reveal the pause control.',
+    ],
+  }}
+  guides={[
+    { href: '/blog/iphone-countdown-timer/', label: 'Set an iPhone countdown by typing' },
+    { href: '/blog/iphone-quick-drag-timer/', label: 'Start an iPhone timer by dragging' },
+    { href: '/blog/iphone-full-screen-timer/', label: 'Make the iPhone timer full screen' },
+  ]}
+/>

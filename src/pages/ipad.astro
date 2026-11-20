@@ -1,0 +1,44 @@
+---
+import DeviceLanding from '../components/DeviceLanding.astro';
+---
+
+<DeviceLanding
+  device="iPad"
+  title="Floating and full-screen countdown timer for iPad"
+  description="Float a countdown over notes or documents on iPad. Show the time full screen for a classroom activity, rehearsal, or workout."
+  headline="Keep your iPad countdown beside your work."
+  introduction="Keep your notes, reading, or lesson open on iPad while a small timer shows how long you have left. Give the countdown the whole display when everyone needs to see it."
+  requirement="iPadOS 26 or later"
+  image={{
+    src: '/media/devices/ipad-floating-timer.webp',
+    alt: 'A blue 25-minute Super Easy Timer countdown floating over Reminders on iPad.',
+    width: 1068,
+    height: 1000,
+  }}
+  features={[
+    {
+      title: 'Keep the time above your notes',
+      body: 'Start a study block, open your reading or notes, and keep the countdown and finish time visible with Picture in Picture.',
+    },
+    {
+      title: 'Give the room a bigger timer',
+      body: 'Open Full Screen and turn your iPad sideways so students or workout partners can see the countdown from across the room.',
+    },
+    {
+      title: 'Set the time you mean',
+      body: 'Type “15 min” for a class activity or “3pm” for a deadline. If you need longer, type “+5m” to add five minutes to a running countdown.',
+    },
+  ]}
+  howTo={{
+    title: 'Set up a classroom countdown on iPad',
+    steps: [
+      'Type “10 min” and submit. Tap Play if the timer is waiting to start.',
+      'Tap Full Screen on the timer card and turn the iPad sideways.',
+      'In Settings, turn on Prevent Auto-Lock While Timing if you want the display to stay awake during the countdown.',
+    ],
+  }}
+  guides={[
+    { href: '/blog/iphone-countdown-timer/#what-you-can-type', label: 'See what you can type to set a timer' },
+    { href: '/timer/10-minutes/', label: 'Try a 10-minute countdown in your browser' },
+  ]}
+/>

@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { appStoreCampaignUrl } from '../config/site';
+
+interface Props {
+  device: 'iPhone' | 'iPad' | 'iPhone Duo';
+  title: string;
+  description: string;
+  headline: string;
+  introduction: string;
+  requirement: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  features: { title: string; body: string }[];
+  howTo: { title: string; steps: string[] };
+  guides: { href: string; label: string }[];
+}
+
+const { device, title, description, headline, introduction, requirement, image, features, howTo, guides } = Astro.props;
+const appStoreLink = appStoreCampaignUrl(Astro.url.pathname, 'ios');
+const devices = [
+  { name: 'iPhone', href: '/iphone/' },
+  { name: 'iPad', href: '/ipad/' },
+  { name: 'iPhone Duo', href: '/iphone-duo/' },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage={image?.src} platform="ios">
+  <section class="device-hero">
+    <div class="container device-hero-grid">
+      <div class="device-intro">
+        <p class="device-name">Super Easy Timer for {device}</p>
+        <h1>{headline}</h1>
+        <p class="lead">{introduction}</p>
+        <div class="device-install">
+          <a
+            class="btn btn--primary"
+            href={appStoreLink}
+            data-ga="download_intent"
+            data-ga-platform="ios_app_store"
+            data-ga-location="device_hero"
+          >Get it on the App Store</a>
+          <p>Free download · {requirement}</p>
+        </div>
+      </div>
+      {image ? (
+        <img
+          class="device-hero-image"
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          fetchpriority="high"
+        />
+      ) : <slot name="hero-media" />}
+    </div>
+  </section>
+
+  <section class="section device-features" aria-label={`What you can do on ${device}`}>
+    <div class="container device-feature-grid">
+      {features.map(({ title, body }) => (
+        <article>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container device-details">
+      <div>
+        <h2>{howTo.title}</h2>
+        <ol>
+          {howTo.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+      <div>
+        <h2>Timer guides</h2>
+        <ul>
+          {guides.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container device-download">
+    <h2>Get Super Easy Timer for {device}</h2>
+    <a
+      class="btn btn--primary"
+      href={appStoreLink}
+      data-ga="download_intent"
+      data-ga-platform="ios_app_store"
+      data-ga-location="device_bottom"
+    >Get it on the App Store</a>
+  </section>
+
+  <nav class="container device-links" aria-label="Super Easy Timer on other devices">
+    <ul>
+      {devices.map(({ name, href }) => (
+        <li>{name === device ? <span aria-current="page">{name}</span> : <a href={href}>{name}</a>}</li>
+      ))}
+      <li><a href="/download/">All downloads</a></li>
+    </ul>
+  </nav>
+</BaseLayout>
+
+<style>
+  .device-hero {
+    overflow: hidden;
+    background: radial-gradient(ellipse at 80% 30%, #1a3550, transparent 67%), var(--bg);
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .device-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+    gap: clamp(2rem, 7vw, 5.5rem);
+    align-items: center;
+  }
+  .device-name {
+    color: #8ac6ff;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .device-intro h1 {
+    font-size: clamp(2.45rem, 5.3vw, 4.35rem);
+    text-wrap: balance;
+  }
+  .device-intro .lead {
+    margin-top: 1.25rem;
+  }
+  .device-install {
+    margin-top: 1.75rem;
+  }
+  .device-install p {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .device-hero-image {
+    width: 100%;
+    max-height: 430px;
+    object-position: center top;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .device-features {
+    border-block: 1px solid var(--border);
+    background: #202023;
+  }
+  .device-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .device-feature-grid article {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+  }
+  .device-feature-grid h2,
+  .device-details h2,
+  .device-download h2 {
+    font-size: clamp(1.35rem, 2.7vw, 1.8rem);
+  }
+  .device-feature-grid p {
+    margin-top: 0.7rem;
+  }
+  .device-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .device-details ol {
+    padding-inline-start: 1.35rem;
+    color: var(--text-muted);
+  }
+  .device-details ul,
+  .device-links ul {
+    list-style: none;
+    padding: 0;
+  }
+  .device-details li {
+    margin-top: 0.85rem;
+  }
+  .device-details a,
+  .device-links a {
+    color: #8ac6ff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .device-download {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--border-strong);
+  }
+  .device-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.5rem;
+    padding-block: 1.5rem;
+    color: var(--text-muted);
+  }
+  .device-links [aria-current] {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .device-hero :global(.btn--primary),
+  .device-download :global(.btn--primary) {
+    background: #0664c4;
+  }
+  .device-hero :global(.btn--primary:hover),
+  .device-download :global(.btn--primary:hover) {
+    background: #0872dc;
+  }
+  @media (max-width: 760px) {
+    .device-hero-grid,
+    .device-feature-grid,
+    .device-details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .device-hero-image {
+      max-height: min(400px, 96vw);
+      max-width: 520px;
+      margin-inline: auto;
+    }
+  }
+</style>

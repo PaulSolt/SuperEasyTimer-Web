@@ -1,0 +1,103 @@
+---
+import DeviceLanding from '../components/DeviceLanding.astro';
+---
+
+<DeviceLanding
+  device="iPhone Duo"
+  title="Tabletop countdown timer for iPhone Duo"
+  description="Half-fold iPhone Duo and set it on a desk. In Tabletop Full Screen, Super Easy Timer puts the countdown above the hinge and its controls within reach below."
+  headline="Fold your iPhone Duo into a desk timer."
+  introduction="Set iPhone Duo down half-open. In Tabletop Full Screen, the countdown sits on the standing half and the timer controls are within reach on the flat half."
+  requirement="iPhone Duo with iOS 27.1 or later"
+  features={[
+    {
+      title: 'Read the time above the fold',
+      body: 'Keep the countdown in sight while you work at your desk, prep a meal, or rehearse a talk. Tap the display to show or hide the controls.',
+    },
+    {
+      title: 'Start with the cover display',
+      body: 'Set a timer while iPhone Duo is closed. Open it when you want more room to see and control the countdown.',
+    },
+    {
+      title: 'Float it when you switch apps',
+      body: 'Use Picture in Picture to keep the timer visible over a recipe or notes. Check the minutes left and the finish time in the floating window.',
+    },
+  ]}
+  howTo={{
+    title: 'Use Tabletop Full Screen',
+    steps: [
+      'Start a countdown in Super Easy Timer.',
+      'Set iPhone Duo on a flat surface with the hinge horizontal and the screen partially open.',
+      'If the timer card is still visible, tap Full Screen. Glance at the standing half to check the time.',
+    ],
+  }}
+  guides={[
+    { href: '/blog/iphone-full-screen-timer/', label: 'Learn the iPhone Full Screen controls' },
+    { href: '/blog/iphone-quick-drag-timer/', label: 'Set a quick timer from the + button' },
+  ]}
+>
+  <figure slot="hero-media" class="tabletop-figure">
+    <div class="tabletop-illustration" aria-hidden="true">
+      <div class="tabletop-display">25:00</div>
+      <div class="tabletop-controls"><span>Ⅱ</span></div>
+    </div>
+    <figcaption>Tabletop layout illustration</figcaption>
+  </figure>
+</DeviceLanding>
+
+<style>
+  .tabletop-figure {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+  }
+  .tabletop-illustration {
+    position: relative;
+    width: min(100%, 410px);
+    perspective: 650px;
+  }
+  .tabletop-display {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    background: linear-gradient(145deg, #0872dc, #0049b3);
+    border: 0.6rem solid #111319;
+    border-radius: 1.35rem 1.35rem 0.45rem 0.45rem;
+    color: var(--digits);
+    font-family: var(--font-digits);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 1;
+    box-shadow: 0 0 0 2px #3b4455, 0 12px 50px #0759ac80;
+  }
+  .tabletop-controls {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    width: 100%;
+    background: #12151e;
+    border: 0.35rem solid #272d3a;
+    border-radius: 0.45rem 0.45rem 1.35rem 1.35rem;
+    transform-origin: top;
+    transform: rotateX(47deg);
+    box-shadow: 0 16px 40px #080911;
+  }
+  .tabletop-controls span {
+    display: grid;
+    place-items: center;
+    height: 2.1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #292f3a;
+    color: var(--digits);
+    font-weight: 700;
+  }
+  figcaption {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>
