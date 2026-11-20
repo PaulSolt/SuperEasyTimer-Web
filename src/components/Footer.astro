@@ -1,5 +1,7 @@
 ---
 import { appStoreCampaignUrl, site, supportMailto, featureRequestMailto } from '../config/site';
+interface Props { platform: 'mac' | 'ios'; }
+const { platform } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -14,6 +16,9 @@ const year = new Date().getFullYear();
       <div class="footer-col">
         <h4>Product</h4>
         <a href="/download">Download</a>
+        <a href="/iphone/">iPhone</a>
+        <a href="/ipad/">iPad</a>
+        <a href="/iphone-duo/">iPhone Duo</a>
         <a href="/timer">Web Timer</a>
         <a href="/presentation-timer">Presentation Timer</a>
       </div>
@@ -21,13 +26,13 @@ const year = new Date().getFullYear();
         <h4>Learn</h4>
         <a href="/blog">Blog</a>
         <a
-          href={appStoreCampaignUrl(Astro.url.pathname)}
+          href={appStoreCampaignUrl(Astro.url.pathname, platform)}
           rel="noopener"
           target="_blank"
           data-ga="download_intent"
-          data-ga-platform="mac_app_store"
+          data-ga-platform={platform === 'ios' ? 'ios_app_store' : 'mac_app_store'}
           data-ga-location="footer"
-        >Mac App Store</a>
+        >{platform === 'ios' ? 'iOS App Store' : 'Mac App Store'}</a>
       </div>
       <div class="footer-col">
         <h4>Support</h4>

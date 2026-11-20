@@ -26,6 +26,6 @@ const { title, description, ogImage, noindex, platform = 'mac' } = Astro.props;
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer platform={platform} />
   </body>
 </html>

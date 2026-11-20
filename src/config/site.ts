@@ -77,6 +77,12 @@ function appStoreCampaign(pathname: string): string {
   switch (section) {
     case '':
       return 'website-home';
+    case 'iphone':
+      return 'website-iphone';
+    case 'ipad':
+      return 'website-ipad';
+    case 'iphone-duo':
+      return 'website-duo';
     case 'blog':
     case 'presentation-timer':
       return 'website-guides';
