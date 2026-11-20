@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { featureRequestMailto, site, supportMailto } from '../config/site';
+---
+
+<BaseLayout title="Contact Super Easy Timer" description="Contact Paul Solt for Super Easy Timer support, bug reports, and feature requests.">
+  <section class="section">
+    <div class="container narrow">
+      <h1>Contact</h1>
+      <p class="lead">I’m Paul, the developer of Super Easy Timer. You can reach me at
+        <a href={supportMailto} data-ga="contact_click" data-ga-type="support" data-ga-location="contact_page">{site.contactEmail}</a>.
+      </p>
+      <h2>Get help with your timer</h2>
+      <p>Tell me which device you’re using, what you tried, and what happened. For a bug report, include the app version if you have it.</p>
+      <a class="btn btn--primary" href={supportMailto} data-ga="contact_click" data-ga-type="support" data-ga-location="contact_page">Email support</a>
+      <h2>Request a feature</h2>
+      <p>What would you like to do with your timer? Tell me where you use it and what would make it easier.</p>
+      <a href={featureRequestMailto} data-ga="contact_click" data-ga-type="feature_request" data-ga-location="contact_page">Email a feature request</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 44rem; }
+  h2 { font-size: 1.65rem; margin: 2.5rem 0 0.5rem; }
+  p { margin: 0.85rem 0 1rem; }
+</style>

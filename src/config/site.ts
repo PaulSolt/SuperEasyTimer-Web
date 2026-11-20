@@ -107,14 +107,14 @@ function mailto(subject: string, body: string): string {
 
 const supportBody = `Hi Paul,
 
-How can I help? Describe the issue or question below:
+Here’s what happened with my timer:
 
 
 
 — Details that help me help you (fill in what you can) —
 App version:
-macOS version:
-Mac model:
+Device model:
+Operating system version:
 `;
 
 const featureRequestBody = `Hi Paul,
