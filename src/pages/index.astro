@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
 import StoreBadge from '../components/StoreBadge.astro';
-import { site } from '../config/site';
+import { appStoreCampaignUrl, site } from '../config/site';
+
+const macAppStoreLink = appStoreCampaignUrl(Astro.url.pathname);
 
 // Which screenshot set the homepage uses. Swap to '/media/screenshots' to
 // compare against the original set with the headline text baked in.
@@ -148,7 +150,7 @@ const appSchema = {
 
       <a
         class="hero-proof"
-        href={site.macAppStoreUrl}
+        href={macAppStoreLink}
         rel="noopener"
         target="_blank"
         data-ga="download_intent"
@@ -252,7 +254,7 @@ const appSchema = {
       </ul>
       <p class="reviews-link text-center">
         <a
-          href={site.macAppStoreUrl}
+          href={macAppStoreLink}
           rel="noopener"
           target="_blank"
           data-ga="download_intent"
@@ -278,7 +280,7 @@ const appSchema = {
                   <> <a href={f.href}>Learn more</a></>
                 ) : (
                   <> <a
-                    href={site.macAppStoreUrl}
+                    href={macAppStoreLink}
                     rel="noopener"
                     target="_blank"
                     data-ga="download_intent"

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Timer from '../components/Timer.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
-import { site } from '../config/site';
+import { appStoreCampaignUrl, site } from '../config/site';
 
 const title = 'Free online timer';
 const description =
@@ -53,7 +53,7 @@ const description =
       <div class="upsell-actions">
         <a
           class="btn btn--primary"
-          href={site.macAppStoreUrl}
+          href={appStoreCampaignUrl(Astro.url.pathname)}
           rel="noopener"
           target="_blank"
           data-ga="download_intent"

@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { appStoreCampaignUrl, site } from '../config/site';
 
 interface Props {
   platform?: 'mac' | 'ios';
@@ -43,7 +43,7 @@ const isActive = (href: string) =>
     </nav>
 
     <a
-      href={isIOS ? site.iosAppStoreUrl : site.macAppStoreUrl}
+      href={appStoreCampaignUrl(pathname, platform)}
       rel="noopener"
       target="_blank"
       class="btn btn--primary header-cta"

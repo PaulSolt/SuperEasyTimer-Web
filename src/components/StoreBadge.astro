@@ -1,6 +1,6 @@
 ---
 // Official Apple "Download on the Mac App Store" badge as a clickable button.
-import { site } from '../config/site';
+import { appStoreCampaignUrl } from '../config/site';
 interface Props {
   /** Badge height in px. */
   height?: number;
@@ -12,7 +12,7 @@ const { height = 50, location = 'unknown' } = Astro.props;
 
 <a
   class="store-badge"
-  href={site.macAppStoreUrl}
+  href={appStoreCampaignUrl(Astro.url.pathname)}
   rel="noopener"
   target="_blank"
   aria-label="Download on the Mac App Store"

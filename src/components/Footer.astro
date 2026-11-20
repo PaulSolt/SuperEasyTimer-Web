@@ -1,5 +1,5 @@
 ---
-import { site, supportMailto, featureRequestMailto } from '../config/site';
+import { appStoreCampaignUrl, site, supportMailto, featureRequestMailto } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
         <h4>Learn</h4>
         <a href="/blog">Blog</a>
         <a
-          href={site.macAppStoreUrl}
+          href={appStoreCampaignUrl(Astro.url.pathname)}
           rel="noopener"
           target="_blank"
           data-ga="download_intent"

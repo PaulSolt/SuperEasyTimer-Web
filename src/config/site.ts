@@ -2,6 +2,8 @@
  * Central site configuration. Drop real values here as they arrive.
  * Most TODO assets from the brief funnel through this file.
  */
+const appStoreUrl = 'https://apps.apple.com/us/app/super-easy-timer/id1353137878';
+
 export const site = {
   name: 'Super Easy Timer',
   // One-line promise. Kept within the 2.0 product-truth guardrails:
@@ -17,8 +19,7 @@ export const site = {
   // exact form returns HTTP 200 with no redirect — the condensed
   // /app/id1353137878 and the bare slug URL both 301 here). Country-relative
   // URLs split link authority across regional listings; this consolidates it.
-  iosAppStoreUrl: 'https://apps.apple.com/us/app/super-easy-timer/id1353137878',
-  macAppStoreUrl: 'https://apps.apple.com/us/app/super-easy-timer/id1353137878?mt=12',
+  macAppStoreUrl: `${appStoreUrl}?mt=12`,
   // TestFlight public beta. Available until access is removed.
   testFlightUrl: 'https://testflight.apple.com/join/1jm4arcH',
   // TODO: Windows download link (after launch). Leave null to render "coming soon".
@@ -70,6 +71,32 @@ export const site = {
 };
 
 export type SiteConfig = typeof site;
+
+// Share one App Store campaign token across all link placements on a page.
+// Keep related routes together so the campaign can reach Apple's reporting threshold.
+function appStoreCampaign(pathname: string): string {
+  const section = pathname.split('/')[1];
+  switch (section) {
+    case '':
+      return 'website-home';
+    case 'blog':
+    case 'presentation-timer':
+      return 'website-guides';
+    case 'timer':
+      return 'website-timer';
+    case 'download':
+      return 'website-download';
+    default:
+      return 'website-other';
+  }
+}
+
+export function appStoreCampaignUrl(pathname: string, platform: 'mac' | 'ios' = 'mac'): string {
+  const url = new URL(platform === 'ios' ? `${appStoreUrl}?mt=8` : site.macAppStoreUrl);
+  url.searchParams.set('pt', '331920');
+  url.searchParams.set('ct', appStoreCampaign(pathname));
+  return url.href;
+}
 
 // ---- Support mailto links --------------------------------------------------
 // Prefilled subject + body so emails arrive with the details needed to help.

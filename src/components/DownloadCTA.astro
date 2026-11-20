@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { appStoreCampaignUrl, site } from '../config/site';
 import StoreBadge from './StoreBadge.astro';
 
 interface Props {
@@ -31,7 +31,7 @@ const {
       {platform === 'ios' ? (
         <a
           class="btn btn--primary"
-          href={site.iosAppStoreUrl}
+          href={appStoreCampaignUrl(Astro.url.pathname, 'ios')}
           rel="noopener"
           target="_blank"
           data-ga="download_intent"
