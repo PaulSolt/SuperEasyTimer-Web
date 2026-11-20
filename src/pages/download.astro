@@ -5,7 +5,7 @@ import { site } from '../config/site';
 
 const title = 'Download Super Easy Timer';
 const description =
-  'Download Super Easy Timer free on the Mac App Store, or try the TestFlight beta. A countdown timer that stays visible over full screen apps and presentations. Windows coming soon.';
+  'Download Super Easy Timer free from the App Store for Mac, iPhone, and iPad. Also available on iPhone Duo.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -14,35 +14,28 @@ const description =
       <p class="eyebrow">Download</p>
       <h1>Get Super Easy Timer.</h1>
       <p class="lead mx-auto">
-        Free on Mac. A countdown timer that stays visible over full screen apps
-        and presentations, including Keynote and PowerPoint.
+        Download the free app for Mac, iPhone, or iPad.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container dl-grid">
+    <div class="container dl-grid" id="downloads">
       <!-- Mac -->
       <article class="card dl-card">
         <span class="dl-platform">macOS</span>
         <h2>Mac</h2>
         <p>Available now on the Mac App Store. Free.</p>
         <StoreBadge height={52} location="download_page" />
-        <a
-          class="beta-link"
-          href={site.testFlightUrl}
-          rel="noopener"
-          target="_blank"
-          data-ga="download_intent"
-          data-ga-platform="testflight"
-          data-ga-location="download_page"
-        >
-          Or download the beta on TestFlight →
-        </a>
-        <p class="dl-fine">
-          Requires macOS {site.minMacOS} or later. The beta uses the free
-          TestFlight app.
-        </p>
+        <p class="dl-fine">Requires macOS {site.minMacOS} or later.</p>
+      </article>
+
+      <article class="card dl-card">
+        <span class="dl-platform">iOS and iPadOS</span>
+        <h2>iPhone and iPad</h2>
+        <p>Type a countdown, drag to set a timer, or show it full screen. Works on iPhone Duo.</p>
+        <StoreBadge height={52} platform="ios" location="download_page" />
+        <p class="dl-fine">Requires iOS 26 or iPadOS 26 or later.</p>
       </article>
 
       <!-- Windows -->
@@ -83,6 +76,7 @@ const description =
     max-width: 50ch;
   }
   .dl-grid {
+    scroll-margin-top: 6rem;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
@@ -111,14 +105,8 @@ const description =
     margin-top: 0.25rem;
     align-self: stretch;
   }
-  .beta-link {
-    font-size: 0.9375rem;
-    color: var(--text-muted);
-  }
-  .beta-link:hover {
-    color: var(--blue);
-  }
   .dl-card--soon {
+    grid-column: 1 / -1;
     opacity: 0.92;
   }
   .dl-disabled {

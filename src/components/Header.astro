@@ -14,6 +14,7 @@ const links = [
 ];
 
 const pathname = Astro.url.pathname;
+const offersBothApps = ['/', '/download', '/download/'].includes(pathname);
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
@@ -42,6 +43,12 @@ const isActive = (href: string) =>
       </ul>
     </nav>
 
+    {offersBothApps ? (
+      <a class="btn btn--primary header-cta" href="#downloads">
+        <span>Get the app</span>
+        <small class="header-cta-sub">Mac and iPhone</small>
+      </a>
+    ) : (
     <a
       href={appStoreCampaignUrl(pathname, platform)}
       rel="noopener"
@@ -54,6 +61,7 @@ const isActive = (href: string) =>
       <span>{isIOS ? 'Get the iPhone app' : 'Get the Mac app'}</span>
       <small class="header-cta-sub">{isIOS ? 'App Store' : `macOS ${site.minMacOS}+`}</small>
     </a>
+    )}
   </div>
 </header>
 

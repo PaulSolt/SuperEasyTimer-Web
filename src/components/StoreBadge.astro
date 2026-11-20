@@ -1,27 +1,29 @@
 ---
-// Official Apple "Download on the Mac App Store" badge as a clickable button.
 import { appStoreCampaignUrl } from '../config/site';
 interface Props {
   /** Badge height in px. */
   height?: number;
+  platform?: 'mac' | 'ios';
   /** Analytics location label (where on the site this badge appears). */
   location?: string;
 }
-const { height = 50, location = 'unknown' } = Astro.props;
+const { height = 50, location = 'unknown', platform = 'mac' } = Astro.props;
+const isMac = platform === 'mac';
+const label = isMac ? 'Download on the Mac App Store' : 'Download on the App Store for iPhone and iPad';
 ---
 
 <a
   class="store-badge"
-  href={appStoreCampaignUrl(Astro.url.pathname)}
+  href={appStoreCampaignUrl(Astro.url.pathname, platform)}
   rel="noopener"
   target="_blank"
-  aria-label="Download on the Mac App Store"
+  aria-label={label}
   style={`--badge-h:${height}px`}
   data-ga="download_intent"
-  data-ga-platform="mac_app_store"
+  data-ga-platform={isMac ? 'mac_app_store' : 'ios_app_store'}
   data-ga-location={location}
 >
-  <img src="/app-store-badge.svg" alt="Download on the Mac App Store" width="156" height="40" draggable="false" />
+  <img src={isMac ? '/app-store-badge.svg' : '/ios-app-store-badge.svg'} alt={label} width={isMac ? 156 : 120} height="40" draggable="false" />
 </a>
 
 <style>

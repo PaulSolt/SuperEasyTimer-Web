@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build) (static output), deployed to GitHub Page
 
 The site has three jobs, in priority order:
 
-1. Drive app downloads (Mac App Store now, Windows soon).
+1. Drive app downloads (App Store for Mac, iPhone, and iPad; Windows soon).
 2. Rank in Google for high-intent timer searches.
 3. Host a free interactive web timer that doubles as an SEO asset and a demo.
 
@@ -39,7 +39,7 @@ public/
   icon.png           App Store icon (also favicon-16/32, apple-touch-icon)
   media/             App Preview video + App Store screenshots used on the homepage
 src/
-  config/site.ts     central config: URLs, App Store + TestFlight links, min macOS, rating (most TODOs live here)
+  config/site.ts     central config: URLs, App Store links, min macOS, rating (most TODOs live here)
   styles/global.css  design tokens + base styles (the design system)
   components/
     BaseHead.astro   SEO meta, Open Graph, fonts
@@ -137,7 +137,6 @@ Most asset TODOs route through `src/config/site.ts`. Full list:
 | Default OG image (1200×630) | TODO: add `public/og-default.png` and set it as the default in `BaseHead.astro` (currently falls back to `icon.png`). |
 | Per-post OG images | `ogImage` field in blog frontmatter |
 | Mac App Store URL | `site.macAppStoreUrl` (set: `id1353137878`) |
-| TestFlight beta URL | `site.testFlightUrl` (set; shown on `/download`) |
 | Windows download link | `site.windowsDownloadUrl` (currently `null` → renders "coming soon") |
 | Rating | `site.rating` (set: 4.7) |
 | Minimum macOS version | `site.minMacOS` (set: 15) |

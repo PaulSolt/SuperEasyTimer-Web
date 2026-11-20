@@ -20,8 +20,6 @@ export const site = {
   // /app/id1353137878 and the bare slug URL both 301 here). Country-relative
   // URLs split link authority across regional listings; this consolidates it.
   macAppStoreUrl: `${appStoreUrl}?mt=12`,
-  // TestFlight public beta. Available until access is removed.
-  testFlightUrl: 'https://testflight.apple.com/join/1jm4arcH',
   // TODO: Windows download link (after launch). Leave null to render "coming soon".
   windowsDownloadUrl: null as string | null,
 

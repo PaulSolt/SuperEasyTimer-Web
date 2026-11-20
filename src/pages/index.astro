@@ -91,7 +91,7 @@ const faqs = [
   },
   {
     q: 'Is Super Easy Timer free?',
-    a: 'Yes. Super Easy Timer is a free download on the Mac App Store. No ads. No accounts. It requires macOS 15 or later.',
+    a: 'Yes. Super Easy Timer is free on Mac, iPhone, and iPad. No ads. No accounts.',
     href: null,
   },
 ];
@@ -122,31 +122,19 @@ const appSchema = {
 ---
 
 <BaseLayout title="Mac timer that stays always on top" description={site.description}>
-  <!-- Hero: the video sells the app, so it comes first -->
   <section class="hero">
     <div class="container hero-inner">
-      <div class="hero-video">
-        <video
-          src="/media/app-preview.mp4"
-          poster="/media/app-preview-poster.jpg"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          aria-label="Super Easy Timer app preview"
-        ></video>
-      </div>
-
       <h1>A timer that stays on top of every window.</h1>
       <p class="lead mx-auto">
         Keep it visible while you work, present it full screen, or read the
         countdown from across the room.
       </p>
 
-      <div class="hero-cta">
-        <StoreBadge height={52} location="hero" />
+      <div class="hero-cta" id="downloads">
+        <div><strong>Mac</strong><StoreBadge height={44} location="hero" /></div>
+        <div><strong>iPhone and iPad</strong><StoreBadge height={44} platform="ios" location="hero_iphone" /></div>
       </div>
+      <p class="availability">Also available on iPhone Duo.</p>
 
       <a
         class="hero-proof"
@@ -161,16 +149,21 @@ const appSchema = {
         on the Mac App Store
       </a>
 
+      <div class="hero-video">
+        <video
+          src="/media/app-preview.mp4"
+          poster="/media/app-preview-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-label="Super Easy Timer app preview"
+        ></video>
+      </div>
+
       <div class="hero-iphone">
-        <h2>Also on iPhone, iPhone Duo, and iPad</h2>
-        <a
-          href={appStoreCampaignUrl(Astro.url.pathname, 'ios')}
-          rel="noopener"
-          target="_blank"
-          data-ga="download_intent"
-          data-ga-platform="ios_app_store"
-          data-ga-location="hero_iphone"
-        >Get the iPhone and iPad app</a>
+        <h2>Using the timer on iPhone</h2>
         <ul class="iphone-guides" aria-label="iPhone timer guides">
           <li><a href="/blog/iphone-countdown-timer/">Type a countdown</a></li>
           <li><a href="/blog/iphone-quick-drag-timer/">Drag to set a timer</a></li>
@@ -355,7 +348,7 @@ const appSchema = {
 
   /* Video is the hero. */
   .hero-video {
-    margin: 0 auto 2rem;
+    margin: 1.75rem auto 0;
     max-width: 860px;
     border-radius: var(--radius-card);
     overflow: hidden;
@@ -382,7 +375,21 @@ const appSchema = {
   }
 
   .hero-cta {
-    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-top: 1.25rem;
+    scroll-margin-top: 6rem;
+  }
+  .hero-cta > div {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+  .availability {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
   }
 
   .hero-proof {
