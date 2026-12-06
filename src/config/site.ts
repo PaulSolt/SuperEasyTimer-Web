@@ -70,10 +70,19 @@ export const site = {
 
 export type SiteConfig = typeof site;
 
+// Short, stable Apple campaign tokens for individual articles.
+const articleCampaigns: Record<string, string> = {
+  'iphone-timer-over-a-recipe': 'web-recipe',
+  'iphone-duo-rehearsal-timer': 'web-duo-rehearsal',
+  'iphone-interval-timer-work-rest': 'web-intervals',
+  'iphone-focus-timer-on-desk': 'web-desk-focus',
+  'iphone-duo-timer-postures': 'web-duo-postures',
+};
+
 // Share one App Store campaign token across all link placements on a page.
 // Keep related routes together so the campaign can reach Apple's reporting threshold.
 function appStoreCampaign(pathname: string): string {
-  const section = pathname.split('/')[1];
+  const [, section, article] = pathname.split('/');
   switch (section) {
     case '':
       return 'website-home';
@@ -84,6 +93,7 @@ function appStoreCampaign(pathname: string): string {
     case 'iphone-duo':
       return 'website-duo';
     case 'blog':
+      return articleCampaigns[article] ?? 'website-guides';
     case 'presentation-timer':
       return 'website-guides';
     case 'timer':
