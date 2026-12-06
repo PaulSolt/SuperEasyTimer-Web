@@ -17,7 +17,7 @@ Half-folded, iPhone Duo stands on its own, so you can use it as a timer without 
 - **Standing like a book:** you face the open display toward the people watching.
 - **Closed:** the timer shares the screen with a recipe, notes, or another app.
 
-All three run the same timer. Type `25 min` in Super Easy Timer and tap the blue up arrow. If you see the triangle start button, tap it. Then choose a position.
+Any of the three positions works with a running timer. The photos and clips below show separate countdowns. Type `25 min` in Super Easy Timer and tap the blue up arrow. If you see the triangle start button, tap it. Then choose a position.
 
 ## Half-folded: a clock for the desk
 
@@ -46,14 +46,16 @@ If **Start Picture in Picture Automatically** is on for this timer in Timer Opti
 
 <figure class="demo-video">
   <img src="/media/weekly/iphone-duo-timer-postures/03-cover-screen.webp" width="1600" height="1066" loading="lazy" style="max-width:100%;height:auto" alt="A blue 15:00 timer floats over a recipe on the outside screen of a folded iPhone Duo.">
-  <figcaption>Closed, with a 15:00 countdown floating over a recipe on the outer display.</figcaption>
+  <figcaption>Closed, with 15:00 left on a countdown floating over a recipe on the outer display.</figcaption>
 </figure>
+
+## Switch apps with iPhone Duo open
 
 The floating window works the same with the phone open. Once the timer floats, swipe to the Home Screen and it stays in the corner.
 
 <figure class="demo-video">
   <video controls muted playsinline preload="none" width="1920" height="1080" aria-label="A swipe reveals the Home Screen while the small timer continues counting down in the upper-right corner." poster="/media/weekly/iphone-duo-timer-postures/91-swipe-poster.jpg" src="/media/weekly/iphone-duo-timer-postures/04-home-screen-swipe.mp4"></video>
-  <figcaption>Open iPhone Duo. The timer is already floating when the clip starts. Watch the upper-right corner as the Home Screen slides in.</figcaption>
+  <figcaption>On this open iPhone Duo, a separate timer, at 49:56, is already floating when the clip starts. Watch the upper-right corner as the Home Screen slides in.</figcaption>
 </figure>
 
 More on the device: [iPhone Duo tabletop timer](/iphone-duo/).

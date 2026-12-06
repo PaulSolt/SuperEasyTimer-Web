@@ -6,7 +6,7 @@ keyword: "interval timer iphone"
 cluster: "Workouts"
 platform: ios
 heroImage: "/media/weekly/iphone-interval-timer-work-rest/01-interval-lead.webp"
-heroAlt: "A large white 20 on a black iPhone Duo display casts a soft reflection onto a wood table."
+heroAlt: "A large white 20 on a black iPhone Duo display casts a soft reflection onto a wood surface."
 ogImage: "/media/weekly/iphone-interval-timer-work-rest/05-interval-social.webp"
 draft: false
 ---
@@ -30,7 +30,7 @@ To control the plan in one line, type the numbers after the word. `tabata 20 10 
 Leave a phase on **Timer Color** to keep its usual color, or choose Blue, Black, White, Cream, Red, or Green. Pick two that look nothing alike.
 
 <figure class="demo-video">
-  <video controls muted playsinline preload="none" width="1920" height="1080" aria-label="The final work counts lead to a white Rest screen reflected in the wooden tabletop." poster="/media/weekly/iphone-interval-timer-work-rest/90-interval-poster.jpg" src="/media/weekly/iphone-interval-timer-work-rest/02-work-to-rest.mp4"></video>
+  <video controls muted playsinline preload="none" width="1920" height="1080" aria-label="The final work counts lead to a white Rest screen reflected in the wood surface." poster="/media/weekly/iphone-interval-timer-work-rest/90-interval-poster.jpg" src="/media/weekly/iphone-interval-timer-work-rest/02-work-to-rest.mp4"></video>
   <figcaption>On a half-folded iPhone Duo, the black Work screen counts down to 0. The next screen is white, opens at 10, and reads "Rest · 2 of 8".</figcaption>
 </figure>
 

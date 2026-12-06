@@ -6,8 +6,8 @@ publishDate: '2026-11-07'
 keyword: full screen timer iphone
 cluster: Presentation timers
 platform: ios
-heroImage: /media/blog/iphone-full-screen-timer/00-fullscreen-lead.webp
-heroAlt: A blue 02:49 countdown fills the upright half of an iPhone Duo on a wood desk.
+heroImage: /media/blog/iphone-full-screen-timer/00-propped-lead.webp
+heroAlt: A blue 20:00 countdown fills the screen of a folded iPhone Duo propped on its side on a wood table.
 draft: false
 ---
 
@@ -15,7 +15,7 @@ Prop your iPhone against a mug, a book or a stand, and it becomes a desk clock f
 
 ## Open Fullscreen
 
-1. Type the time, such as `25`, and tap the blue up arrow. If you see the triangle start button, tap it. If you see Pause, the timer is already running.
+1. Type the time, such as `20`, and tap the blue up arrow. If you see the triangle start button, tap it. If you see Pause, the timer is already running.
 2. Once the timer starts, tap the **Fullscreen** button, the two-arrow icon at the top-right of the timer card.
 3. Set the phone down where you will look at it.
 
@@ -34,7 +34,7 @@ Either works. Landscape usually makes the digits bigger when the phone lies on i
 
 <figure class="demo-video">
   <img src="/media/iphone-fullscreen-studio.jpg" alt="Super Easy Timer showing a blue 22:24 full-screen countdown on an iPhone turned sideways." width="1600" height="900" loading="lazy" style="max-width:100%;height:auto">
-  <figcaption>Fullscreen in landscape on a standard iPhone. Super Easy Timer 3.0.1 in the iPhone simulator.</figcaption>
+  <figcaption>A separate 22:24 countdown in landscape on a standard iPhone, shown in the iPhone simulator with Super Easy Timer 3.0.1.</figcaption>
 </figure>
 
 To have turning the phone open Fullscreen for you, turn on **Rotate to Go Full Screen** in the Settings tab. It is off by default. Turning the phone back upright does not close Fullscreen; tap X for that. Closing keeps the orientation the phone is in.
@@ -49,7 +49,7 @@ It keeps the screen on while a timer is running and Super Easy Timer is open, an
 
 ## Make it easy to read from where you sit
 
-Check it from your working position, not while it is in your hand. A countdown that is clear at arm's length can be hard to read beside a notebook with a lamp reflecting off it. Angle the phone away from the light.
+Check it from your working position, not while it is in your hand. A countdown that is clear at arm's length can be hard to read beside a notebook with a lamp reflecting off it. Angle the phone away from the light, then check that you can read the countdown with the controls hidden.
 
 <figure class="demo-video">
   <video controls muted playsinline preload="none" width="1920" height="1080" aria-label="The full blue countdown ticks from 02:49 to 02:46 on a half-open iPhone Duo with its controls hidden." poster="/media/blog/iphone-full-screen-timer/90-fullscreen-poster.jpg" src="/media/blog/iphone-full-screen-timer/02-countdown-on-desk.mp4"></video>
