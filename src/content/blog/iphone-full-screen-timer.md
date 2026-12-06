@@ -6,12 +6,10 @@ publishDate: '2026-11-07'
 keyword: full screen timer iphone
 cluster: Presentation timers
 platform: ios
-heroImage: /media/iphone-fullscreen-studio.jpg
-heroAlt: Super Easy Timer showing a full-screen countdown on iPhone.
+heroImage: /media/blog/iphone-full-screen-timer/00-fullscreen-lead.webp
+heroAlt: A blue 02:49 countdown fills the upright half of an iPhone Duo on a wood desk.
 draft: false
 ---
-
-<p class="capture-note">The lead image shows Super Easy Timer 3.0.1 in the iPhone simulator. The photo and clip below were filmed on iPhone Duo.</p>
 
 Prop your iPhone against a mug, a book or a stand, and it becomes a desk clock for your task. Fullscreen gives the countdown the whole screen, so you can read it from your chair while you rehearse, write on paper, or work on something that is not the phone.
 
@@ -33,6 +31,11 @@ To leave, tap to show the controls, then tap X.
 ## Portrait or landscape
 
 Either works. Landscape usually makes the digits bigger when the phone lies on its side against something.
+
+<figure class="demo-video">
+  <img src="/media/iphone-fullscreen-studio.jpg" alt="Super Easy Timer showing a blue 22:24 full-screen countdown on an iPhone turned sideways." width="1600" height="900" loading="lazy" style="max-width:100%;height:auto">
+  <figcaption>Fullscreen in landscape on a standard iPhone. Super Easy Timer 3.0.1 in the iPhone simulator.</figcaption>
+</figure>
 
 To have turning the phone open Fullscreen for you, turn on **Rotate to Go Full Screen** in the Settings tab. It is off by default. Turning the phone back upright does not close Fullscreen; tap X for that. Closing keeps the orientation the phone is in.
 

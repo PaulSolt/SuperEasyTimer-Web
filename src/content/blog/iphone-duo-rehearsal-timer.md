@@ -5,9 +5,9 @@ publishDate: 2026-12-05
 keyword: "presentation rehearsal timer"
 cluster: "Presentation timers"
 platform: ios
-heroImage: "/media/weekly/iphone-duo-rehearsal-timer/01-rehearsal-lead.webp"
-heroAlt: "A blue 37:19 countdown on a half-open iPhone Duo beside a pen on a closed notebook."
-ogImage: "/media/weekly/iphone-duo-rehearsal-timer/05-rehearsal-social.webp"
+heroImage: "/media/weekly/iphone-duo-rehearsal-timer/00-six-minutes-lead.webp"
+heroAlt: "A blue 06:13 countdown above the hinge of a half-folded iPhone Duo, with the controls on the flat half."
+ogImage: "/media/weekly/iphone-duo-rehearsal-timer/06-six-minutes-social.webp"
 draft: false
 ---
 
@@ -44,6 +44,11 @@ If the opening ran long, cut one example before that slide and rehearse again. C
 ## Take it to the room
 
 Place iPhone Duo behind the front edge of the lectern so you can glance down without turning away from the audience. Keep notes and paper off the flat half, where the controls sit.
+
+<figure class="demo-video">
+  <img src="/media/weekly/iphone-duo-rehearsal-timer/04-rehearsal-inline.webp" width="1600" height="1066" loading="lazy" style="max-width:100%;height:auto" alt="A blue 37:19 countdown on a half-open iPhone Duo beside a pen on a closed notebook.">
+  <figcaption>The same setup for a longer talk: 37:19 left, with the notebook beside the phone instead of on it.</figcaption>
+</figure>
 
 iPhone Duo stays your private clock. If the audience needs to see the time too, put a separate countdown on the presentation display. The [Keynote timer guide](/blog/presentation-timer-for-keynote/) shows how to float one over your slides on a Mac.
 
