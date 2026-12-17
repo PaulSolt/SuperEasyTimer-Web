@@ -1,0 +1,66 @@
+---
+const clip = '/media/menu/exercise.mp4';
+---
+
+<figure class="demo-video">
+  <div class="player exercise">
+  <video id="gesture" controls muted playsinline preload="none" aria-label="Add a five-minute exercise while Workshop runs"
+    aria-describedby="drag-caption" poster="/media/menu/exercise.jpg" src={clip}
+    width="876" height="616" data-guide-clip="exercise">
+    <a href={clip}>Watch the example</a>
+  </video>
+  <button type="button" aria-controls="gesture" hidden>Play video</button>
+  </div>
+  <figcaption id="drag-caption">Selecting Exercise puts its countdown in the menu bar while Workshop keeps running.</figcaption>
+</figure>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('video[data-guide-clip="exercise"]');
+  const play = document.querySelector<HTMLButtonElement>('.player button[aria-controls="gesture"]');
+  if (video && play) {
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const player=video.parentElement!;
+    video.controls=false;
+    video.muted=true;
+    video.style.opacity='0';
+    player.style.backgroundImage='url("'+video.poster+'")';
+    play.hidden=false;
+    let manualPause=false, visible=false, started=false, mode='manual';
+    const paused=()=>{play.textContent='Play video';play.dataset.state='paused'};
+    const start=(automatic:boolean)=>{
+      if(!video.paused)return;
+      mode=automatic?'auto':'manual';
+      video.loop=!reduced.matches;
+      video.play().catch(paused);
+    };
+    const sync=()=>{
+      if(!visible || document.hidden){video.pause();return;}
+      if(!manualPause && !reduced.matches) start(true);
+    };
+    video.addEventListener('playing',()=>{
+      video.style.opacity='1';
+      play.textContent='Pause video';
+      play.dataset.state='playing';
+      if(!started){
+        started=true;
+        const w=window as Window & {track?:(name:string,data:Record<string,string>)=>void};
+        w.track?.('guide_video_play',{clip_name:video.dataset.guideClip!,start_mode:mode});
+      }
+    });
+    video.addEventListener('pause',paused);
+    video.addEventListener('ended',paused);
+    function toggle(){
+      if(!video)return;
+      manualPause=!video.paused;
+      if(manualPause)video.pause();else start(false);
+    }
+    play.addEventListener('click',toggle);
+    video.addEventListener('click',toggle);
+    reduced.addEventListener('change',()=>{video.loop=!reduced.matches;if(reduced.matches)video.pause();else sync()});
+    document.addEventListener('visibilitychange',sync);
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting && entry.intersectionRatio>=.45;
+      sync();
+    },{threshold:[0,.45]}).observe(video);
+  }
+</script>

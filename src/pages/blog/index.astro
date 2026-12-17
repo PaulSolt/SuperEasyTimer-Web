@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuPicture from '../../components/MenuPicture.astro';
 
 const title = 'Blog';
 const description =
@@ -11,7 +12,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
 
 <BaseLayout title={title} description={description}>
@@ -36,7 +37,11 @@ const fmt = (d: Date) =>
             {posts.map((post) => (
               <li class="post-item">
                 <a href={`/blog/${post.id}`} class="post-card card">
-                  {post.data.heroImage && (
+                  {post.data.menuInvitation && post.data.heroImage ? (
+                    <span class="post-card-thumb menu">
+                      <MenuPicture src={post.data.heroImage} alt={post.data.heroAlt ?? post.data.title} thumbnail />
+                    </span>
+                  ) : post.data.heroImage && (
                     <span class="post-card-thumb">
                       <img
                         src={post.data.heroImage}
@@ -95,6 +100,7 @@ const fmt = (d: Date) =>
     background: #fff;
     border-bottom: 1px solid var(--border);
   }
+  .post-card-thumb.menu { background: transparent; border-bottom: none; }
   .post-card-thumb img {
     display: block;
     width: 100%;

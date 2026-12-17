@@ -1,0 +1,56 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  hero?: boolean;
+  thumbnail?: boolean;
+}
+const { src, alt, hero = false, thumbnail = false } = Astro.props;
+// Heights of the wide and close-up boards. Reserve space before either source arrives.
+const dimensions: Record<string, number[]> = {
+  "/media/menu/meeting.webp": [
+    1240,
+    536,
+    876,
+    536
+  ],
+  "/media/menu/workshop.webp": [
+    1240,
+    616,
+    876,
+    616
+  ],
+  "/media/menu/drag.webp": [
+    1240,
+    736,
+    876,
+    736
+  ],
+  "/media/menu/writing.webp": [
+    1240,
+    414,
+    876,
+    414
+  ],
+  "/media/menu/cancel.webp": [
+    1240,
+    272,
+    876,
+    272
+  ],
+  "/media/menu/waiting.webp": [
+    1240,
+    570,
+    876,
+    570
+  ]
+};
+const [wide,wideHeight,closeWidth,closeHeight] = dimensions[src];
+const close = src.replace('.webp', '-phone.webp');
+---
+
+<picture style="display:block">
+  <source media={thumbnail ? 'all' : '(max-width: 520px)'} srcset={close} width={closeWidth} height={closeHeight} />
+  <img style="display:block;width:100%;height:auto" src={src} alt={alt} width={wide} height={wideHeight}
+    loading={hero ? 'eager' : 'lazy'} fetchpriority={hero ? 'high' : 'auto'} decoding="async" />
+</picture>

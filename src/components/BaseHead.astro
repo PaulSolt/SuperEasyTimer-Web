@@ -3,6 +3,8 @@ import { site } from '../config/site';
 
 interface Props {
   title: string;
+  seoTitle?: string;
+  articleImageAlt?: string;
   description?: string;
   /** Path-relative or absolute OG image. TODO: per-page OG images. */
   ogImage?: string;
@@ -12,6 +14,8 @@ interface Props {
 
 const {
   title,
+  seoTitle,
+  articleImageAlt,
   description = site.description,
   ogImage = '/icon.png',
   noindex = false,
@@ -20,7 +24,7 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImageUrl = new URL(ogImage, Astro.site ?? site.url).href;
 // Append the brand to page titles, but not if the page is the brand itself.
-const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const fullTitle = seoTitle ?? (title === site.name ? title : `${title} | ${site.name}`);
 ---
 
 <meta charset="utf-8" />
@@ -70,21 +74,24 @@ const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
+{articleImageAlt && !noindex && <meta name="robots" content="max-image-preview:large" />}
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={articleImageAlt ? 'article' : 'website'} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <!-- Falls back to the app icon. TODO: add a wide 1200x630 OG image and set it as the default. -->
 <meta property="og:image" content={ogImageUrl} />
+{articleImageAlt && <meta property="og:image:alt" content={articleImageAlt} />}
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+{articleImageAlt && <meta name="twitter:image:alt" content={articleImageAlt} />}
 
 <!-- Fonts: Inter (body/UI/digits) + DM Sans (display). OFL licensed. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />

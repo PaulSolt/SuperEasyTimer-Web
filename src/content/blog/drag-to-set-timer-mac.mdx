@@ -1,0 +1,57 @@
+---
+title: "Drag to Start a Timer From Your Mac Menu Bar"
+seoTitle: "Drag to Start a Timer From Your Mac Menu Bar"
+description: "Start a Mac timer without typing. Drag down from Super Easy Timer in the menu bar and release when the duration you want is highlighted."
+publishDate: 2026-12-17
+keyword: "drag to set timer mac"
+cluster: "Mac timers"
+draft: false
+heroImage: "/media/menu/drag.webp"
+heroAlt: "A vertical arrow leads from the timer icon in the Mac menu bar to 10 min in the picker."
+menuInvitation: "Set a Timer Without Typing"
+---
+
+import '../../styles/menu-bar-article.css';
+import StoreBadge from '../../components/StoreBadge.astro';
+import MenuPicture from '../../components/MenuPicture.astro';
+import MenuBarDrag from '../../components/MenuBarDrag.astro';
+
+<figure class="menu-hero">
+  <MenuPicture src={frontmatter.heroImage} alt={frontmatter.heroAlt} hero />
+</figure>
+
+Drag down from Super Easy Timer in your Mac menu bar to set a timer without typing.
+
+Use a mouse or trackpad on the timer icon or a running countdown.
+
+<StoreBadge location="menu_bar_intro" height={44} />
+
+## Drag Down and Release
+
+1. Press and hold the timer icon or countdown.
+2. Drag straight down until the duration you want is highlighted.
+3. Release to add the timer.
+
+<MenuBarDrag />
+
+If the picker stays open at the screen edge, click the highlighted time.
+
+## Cancel Before You Let Go
+
+Drag back up into the menu bar before you release.
+
+<figure class="menu-detail">
+  <MenuPicture src="/media/menu/cancel.webp" alt="A red × appears just below the timer icon as the drag returns to the menu bar." />
+  <figcaption>The red × means you can release without adding a timer.</figcaption>
+</figure>
+
+## If the Countdown Doesn’t Start
+
+Click the menu bar countdown. If another timer has the checkmark, select the new timer.
+
+<figure class="menu-detail">
+  <MenuPicture src="/media/menu/waiting.webp" alt="A timer waits at 10:00 with the triangular Play button at bottom left." />
+  <figcaption>If the display stays at 10:00, click Play at the bottom left.</figcaption>
+</figure>
+
+To start automatically next time, turn on Start typed timers immediately in Super Easy Timer → Settings → General.

@@ -10,11 +10,15 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
+    // A short invitation for the four related Mac menu bar posts.
+    menuInvitation: z.string().min(1).optional(),
     description: z.string(),
     // `slug` is optional: by default the URL comes from the filename.
     // Provide this only to override the generated slug.
     slug: z.string().optional(),
     publishDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     // Target search query for the post.
     keyword: z.string(),
     // Topic cluster (e.g. "Presentation timers", "Focus / productivity").

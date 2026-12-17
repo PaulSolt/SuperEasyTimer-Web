@@ -6,19 +6,22 @@ import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
+  seoTitle?: string;
+  articleImageAlt?: string;
   description?: string;
   ogImage?: string;
   noindex?: boolean;
   platform?: 'mac' | 'ios';
 }
 
-const { title, description, ogImage, noindex, platform = 'mac' } = Astro.props;
+const { title, seoTitle, articleImageAlt, description, ogImage, noindex, platform = 'mac' } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} ogImage={ogImage} noindex={noindex} />
+    <BaseHead title={title} seoTitle={seoTitle} articleImageAlt={articleImageAlt}
+      description={description} ogImage={ogImage} noindex={noindex} />
   </head>
   <body>
     <a href="#main" class="sr-only">Skip to content</a>

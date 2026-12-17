@@ -2,13 +2,15 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
+import MenuBarDownload from '../components/MenuBarDownload.astro';
 
 interface Props {
   post: CollectionEntry<'blog'>;
 }
 
 const { post } = Astro.props;
-const { title, description, publishDate, keyword, cluster, heroImage, heroAlt, ogImage } =
+const isMenuBarGuide = Boolean(post.data.menuInvitation);
+const { title, seoTitle, description, publishDate, updatedDate, cluster, heroImage, heroAlt, ogImage } =
   post.data;
 const socialImage = ogImage ?? heroImage;
 
@@ -75,27 +77,29 @@ const postSchema = {
   headline: title,
   description,
   datePublished: publishDate.toISOString().split('T')[0],
+  ...(updatedDate && { dateModified: updatedDate.toISOString().split('T')[0] }),
   image: new URL(socialImage, Astro.site).href,
   author: { '@type': 'Person', name: 'Paul Solt', url: 'https://supereasytimer.com' },
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
 };
 ---
 
-<BaseLayout title={title} description={description} ogImage={socialImage} platform={post.data.platform}>
+<BaseLayout title={title} seoTitle={seoTitle} articleImageAlt={isMenuBarGuide ? heroAlt : undefined}
+  description={description} ogImage={socialImage} platform={post.data.platform}>
   <script type="application/ld+json" set:html={JSON.stringify(postSchema)} is:inline />
-  <article class="post">
+  <article class:list={['post', { 'menu-bar-guide': isMenuBarGuide }]}>
     <div class="container post-narrow">
       <header class="post-header">
         <a href="/blog" class="back-link">← All posts</a>
         <p class="eyebrow">{cluster}</p>
         <h1>{title}</h1>
         <p class="post-meta">
-          <time datetime={publishDate.toISOString()}>{formattedDate}</time>
+          {isMenuBarGuide && <span>Paul Solt · </span>}<time datetime={publishDate.toISOString()}>{formattedDate}</time>{updatedDate && <span> · Updated <time datetime={updatedDate.toISOString()}>{updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></span>}
         </p>
       </header>
 
       {
-        heroImage && (
+        heroImage && !isMenuBarGuide && (
           <figure class="post-hero">
             <img src={heroImage} alt={heroAlt ?? title} width="1600" height={post.data.platform === 'ios' ? 900 : 1000} />
           </figure>
@@ -106,7 +110,9 @@ const postSchema = {
         <slot />
       </div>
 
-      <DownloadCTA compact location="blog" platform={post.data.platform} heading={cta?.heading} body={cta?.body} />
+      {post.data.menuInvitation ?
+        <MenuBarDownload current={post.id} invitation={post.data.menuInvitation} /> :
+        <DownloadCTA compact location="blog" platform={post.data.platform} heading={cta?.heading} body={cta?.body} />}
     </div>
   </article>
 </BaseLayout>

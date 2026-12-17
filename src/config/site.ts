@@ -72,6 +72,10 @@ export type SiteConfig = typeof site;
 
 // Short, stable Apple campaign tokens for individual articles.
 const articleCampaigns: Record<string, string> = {
+  'menu-bar-timer-mac': 'web-menu-bar',
+  'multiple-timers-mac': 'web-multi-mac',
+  'drag-to-set-timer-mac': 'web-drag-mac',
+  'hide-timer-window-mac': 'web-hide-mac',
   'iphone-timer-over-a-recipe': 'web-recipe',
   'iphone-duo-rehearsal-timer': 'web-duo-rehearsal',
   'iphone-interval-timer-work-rest': 'web-intervals',
