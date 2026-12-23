@@ -7,6 +7,10 @@ cluster: "Always-on-top utilities"
 heroImage: "/media/screenshots-clean/keep-visible.jpg"
 heroAlt: "A floating timer kept visible on a Mac desktop."
 ogImage: "/media/screenshots-clean/keep-visible.jpg"
+leadPhoto:
+  src: "/media/blog/floating-timer-mac/mac-floating-2519-960.webp"
+  alt: "A blue 25:00 timer floats above a Greek salad recipe on a MacBook."
+  frame: [1630, 280, 3600, 2250]
 draft: false
 ---
 

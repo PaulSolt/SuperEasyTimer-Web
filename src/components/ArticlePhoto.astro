@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  /** Crop in the coordinates of the original 6000 × 4000 photo. */
+  frame: [number, number, number, number];
+}
+const { src, alt, frame: [x, y, width, height] } = Astro.props;
+if (!src.endsWith('-960.webp') || x < 0 || y < 0 || width <= 0 || height <= 0 ||
+    x + width > 6000 || y + height > 4000) throw new Error('Invalid article photo ' + src);
+const scale = 6000 / width;
+const srcset = [640, 960, 1440].map(w => src.replace('-960.webp', '-' + w + '.webp') + ' ' + w + 'w').join(', ');
+const sizes = '(max-width: 720px) ' + (90 * scale).toFixed(1) + 'vw, ' + Math.round(650 * scale) + 'px';
+---
+<span data-photo-frame style={{position:'relative', display:'block', width:'100%', overflow:'hidden', aspectRatio:width + '/' + height}}>
+  <img src={src} srcset={srcset} sizes={sizes} alt={alt} width="1440" height="960" fetchpriority="high"
+    style={{position:'absolute', display:'block', maxWidth:'none', maxHeight:'none', height:'auto',
+      width:(100 * scale).toFixed(5) + '%', left:(-100 * x / width).toFixed(5) + '%', top:(-100 * y / height).toFixed(5) + '%'}} />
+</span>

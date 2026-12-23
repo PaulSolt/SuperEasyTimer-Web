@@ -33,8 +33,8 @@ To leave, tap to show the controls, then tap X.
 Either works. Landscape usually makes the digits bigger when the phone lies on its side against something.
 
 <figure class="demo-video">
-  <img src="/media/iphone-fullscreen-studio.jpg" alt="Super Easy Timer showing a blue 22:24 full-screen countdown on an iPhone turned sideways." width="1600" height="900" loading="lazy" style="max-width:100%;height:auto">
-  <figcaption>A separate 22:24 countdown in landscape on a standard iPhone, shown in the iPhone simulator with Super Easy Timer 3.0.1.</figcaption>
+  <span data-photo-frame style="position:relative;display:block;width:100%;overflow:hidden;aspect-ratio:4096/2304"><img src="/media/blog/iphone-full-screen-timer/iphone-full-screen-2580-960.webp" srcset="/media/blog/iphone-full-screen-timer/iphone-full-screen-2580-640.webp 640w, /media/blog/iphone-full-screen-timer/iphone-full-screen-2580-960.webp 960w, /media/blog/iphone-full-screen-timer/iphone-full-screen-2580-1440.webp 1440w" sizes="(max-width: 720px) 131.8vw, 952px" alt="A hand holds an iPhone sideways with 25:00 filling its screen." width="1440" height="960" loading="lazy" style="position:absolute;display:block;max-width:none;max-height:none;height:auto;width:146.48438%;left:-5.27344%;top:-28.64583%" data-photo="2580"></span>
+  <figcaption>In landscape, the digits stretch across the screen.</figcaption>
 </figure>
 
 To have turning the phone open Fullscreen for you, turn on **Rotate to Go Full Screen** in the Settings tab. It is off by default. Turning the phone back upright does not close Fullscreen; tap X for that. Closing keeps the orientation the phone is in.

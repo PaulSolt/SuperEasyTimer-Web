@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ArticlePhoto from '../components/ArticlePhoto.astro';
 import BaseLayout from './BaseLayout.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
 import MenuBarDownload from '../components/MenuBarDownload.astro';
@@ -62,7 +63,8 @@ const cta = post.data.platform === 'ios'
   ? { heading: 'Set your next timer on iPhone.', body: 'Get Super Easy Timer for iPhone on the App Store.' }
   : clusterCTAs[cluster];
 
-const formattedDate = publishDate.toLocaleDateString('en-US', {
+const displayedDate = updatedDate ?? publishDate;
+const formattedDate = displayedDate.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -84,7 +86,7 @@ const postSchema = {
 };
 ---
 
-<BaseLayout title={title} seoTitle={seoTitle} articleImageAlt={isMenuBarGuide ? heroAlt : undefined}
+<BaseLayout title={title} seoTitle={seoTitle} articleImageAlt={isMenuBarGuide || post.data.inlineOffers ? heroAlt : undefined}
   description={description} ogImage={socialImage} platform={post.data.platform}>
   <script type="application/ld+json" set:html={JSON.stringify(postSchema)} is:inline />
   <article class:list={['post', { 'menu-bar-guide': isMenuBarGuide }]}>
@@ -94,14 +96,18 @@ const postSchema = {
         <p class="eyebrow">{cluster}</p>
         <h1>{title}</h1>
         <p class="post-meta">
-          {isMenuBarGuide && <span>Paul Solt · </span>}<time datetime={publishDate.toISOString()}>{formattedDate}</time>{updatedDate && <span> · Updated <time datetime={updatedDate.toISOString()}>{updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></span>}
+          {(isMenuBarGuide || post.data.inlineOffers) && <span>Paul Solt · </span>}<time datetime={displayedDate.toISOString()}>{formattedDate}</time>
         </p>
       </header>
 
       {
-        heroImage && !isMenuBarGuide && (
+        heroImage && !isMenuBarGuide && !post.data.inlineOffers && (
           <figure class="post-hero">
-            <img src={heroImage} alt={heroAlt ?? title} width="1600" height={post.data.platform === 'ios' ? 900 : 1000} />
+            {post.data.leadPhoto ? (
+              <ArticlePhoto {...post.data.leadPhoto} />
+            ) : (
+              <img src={heroImage} alt={heroAlt ?? title} width="1600" height={post.data.platform === 'ios' ? 900 : 1000} />
+            )}
           </figure>
         )
       }
@@ -110,9 +116,9 @@ const postSchema = {
         <slot />
       </div>
 
-      {post.data.menuInvitation ?
+      {!post.data.inlineOffers && (post.data.menuInvitation ?
         <MenuBarDownload current={post.id} invitation={post.data.menuInvitation} /> :
-        <DownloadCTA compact location="blog" platform={post.data.platform} heading={cta?.heading} body={cta?.body} />}
+        <DownloadCTA compact location="blog" platform={post.data.platform} heading={cta?.heading} body={cta?.body} />)}
     </div>
   </article>
 </BaseLayout>

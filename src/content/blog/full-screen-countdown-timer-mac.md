@@ -7,6 +7,10 @@ cluster: "Presentation timers"
 heroImage: "/media/screenshots-clean/full-screen.jpg"
 heroAlt: "A large full screen countdown timer reading 25:00."
 ogImage: "/media/screenshots-clean/full-screen.jpg"
+leadPhoto:
+  src: "/media/blog/full-screen-countdown-timer-mac/mac-full-screen-2547-960.webp"
+  alt: "A blue timer reading 25:00 fills a MacBook display."
+  frame: [1210, 350, 3520, 2200]
 draft: false
 ---
 

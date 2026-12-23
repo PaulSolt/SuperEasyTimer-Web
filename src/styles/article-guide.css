@@ -1,0 +1,23 @@
+/* Match menu-bar-article.css inside guide copy. Keep the template’s secondary text color. */
+article.post .post-body :is(strong, b) { color: inherit; font-weight: 500; }
+article.post .post-body code {
+  color: inherit;
+  background: #303036;
+  font-size: .92em;
+  font-weight: 400;
+  border-radius: .28rem;
+  padding: .08em .32em;
+  white-space: normal;
+}
+
+/* The opening and closing offers sit inside the article, just as in review. */
+article.post .post-body > .store-badge { margin-block: 1rem; }
+article.post .post-body > figure:first-child { max-width: min(100%, 486px); margin: 0 auto 1.2rem; }
+article.post .post-body figcaption {
+  font-size: .94rem;
+  line-height: 1.45;
+  margin-top: .6rem;
+  color: inherit;
+  text-align: center;
+}
+article.post .post-body [data-photo-frame] { border-radius: 14px; }

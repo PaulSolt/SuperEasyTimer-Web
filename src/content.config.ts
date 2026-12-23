@@ -13,6 +13,14 @@ const blog = defineCollection({
     seoTitle: z.string().optional(),
     // A short invitation for the four related Mac menu bar posts.
     menuInvitation: z.string().min(1).optional(),
+    // A complete guide with its own hero and two in-body App Store offers.
+    inlineOffers: z.boolean().default(false),
+    // An optional photographed lead keeps the existing share and archive images.
+    leadPhoto: z.object({
+      src: z.string(),
+      alt: z.string(),
+      frame: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    }).optional(),
     description: z.string(),
     // `slug` is optional: by default the URL comes from the filename.
     // Provide this only to override the generated slug.

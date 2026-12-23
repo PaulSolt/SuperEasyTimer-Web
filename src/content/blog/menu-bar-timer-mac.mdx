@@ -3,7 +3,7 @@ title: "Download a Mac Menu Bar Timer"
 seoTitle: "Download a Mac Menu Bar Timer | Super Easy Timer"
 description: "Keep a countdown in your Mac menu bar without a timer window covering your work. Download Super Easy Timer and enter a duration or a finish time like 3pm."
 publishDate: 2026-06-12
-updatedDate: 2026-12-17
+updatedDate: 2026-12-22
 keyword: "mac menu bar timer"
 cluster: "Mac timers"
 draft: false
@@ -15,30 +15,36 @@ menuInvitation: "Keep Your Next Deadline in Sight"
 import '../../styles/menu-bar-article.css';
 import StoreBadge from '../../components/StoreBadge.astro';
 import MenuPicture from '../../components/MenuPicture.astro';
-import MenuBarDrag from '../../components/MenuBarDrag.astro';
 
 <figure class="menu-hero">
-  <MenuPicture src={frontmatter.heroImage} alt={frontmatter.heroAlt} hero />
+  <MenuPicture src="/media/menu/workshop.webp" alt="The menu bar shows 29:54 for the checked Workshop timer. Exercise has 4:58 left." hero />
 </figure>
 
 Super Easy Timer puts a countdown in your Mac menu bar so you can see how much time is left without switching apps.
 
-Enter a duration or a finish time. Type 3pm Meeting at 2:42 PM and you’ll see 18 minutes left to finish the agenda.
+Run multiple timers at once. Click the countdown to choose which one the menu bar shows.
 
 <StoreBadge location="menu_bar_intro" height={44} />
 
 ## Set a Duration or Finish Time
 
 1. Open Super Easy Timer. Click its icon or countdown in the menu bar.
-2. If the field says Edit, click the selected row again to return to New timer.
-3. Type `10 min` or `3pm` and press Return. You can add a name after the time.
+2. If you see Edit, click the selected row again for New timer.
+3. Type `10 min` or `3pm Meeting` and press Return.
 
-After 3 PM, `3pm` can count down to tomorrow. If the numbers stay still, select the timer if needed and click Play.
+<figure class="menu-detail">
+  <MenuPicture src={frontmatter.heroImage} alt={frontmatter.heroAlt} />
+  <figcaption>At 2:42 PM, a 3 PM meeting is 18 minutes away.</figcaption>
+</figure>
 
-## Choose the Active Timer in the Menu Bar
+After 3 PM, `3pm` can mean tomorrow. If the timer waits, select it if needed and click Play.
 
-Click the countdown, then click the timer you want to see. A checkmark appears beside it. Other timers keep running.
+## Add and Switch Between Timers
 
-## Show the Timer in the Menu Bar
+Reopen the list if needed. If you see Edit, click the checked row. In New timer, type another duration and press Return.
 
-If the icon is missing, turn on Show in menu bar under Super Easy Timer → Settings → General.
+Click another timer. The checkmark moves, the menu bar updates and both timers keep running.
+
+## Restore a Missing Menu Bar Icon
+
+Open Super Easy Timer → Settings → General. Turn on Show in menu bar.
